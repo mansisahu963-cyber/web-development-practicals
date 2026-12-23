@@ -1,0 +1,1736 @@
+<!DOCTYPE html>
+<html lang="en" data-mode="dark" data-theme="blue">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mansi Sahu | Tech Introduction</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;600&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #05070d;
+      --layer: rgba(14, 20, 34, 0.84);
+      --layer-elevated: #151f33;
+      --text: #f3f6fb;
+      --muted: #98a6be;
+      --border: #23324e;
+      --accent: #2563eb;
+      --accent-hover: #60a5fa;
+      --glow: rgba(37, 99, 235, 0.34);
+      --btn-text: #ffffff;
+    }
+
+    [data-mode="light"] {
+      --bg: #f1f5fb;
+      --layer: rgba(255, 255, 255, 0.9);
+      --layer-elevated: #eef3fa;
+      --text: #111827;
+      --muted: #4b5563;
+      --border: #cbd5e1;
+    }
+
+    [data-theme="red"] { --accent: #e63946; --accent-hover: #ff6b78; --glow: rgba(230, 57, 70, 0.32); --btn-text: #ffffff; }
+    [data-theme="gold"] { --accent: #d4af37; --accent-hover: #f5d76e; --glow: rgba(212, 175, 55, 0.3); --btn-text: #0a0a0a; }
+    [data-theme="green"] { --accent: #2ecc71; --accent-hover: #6ee7b7; --glow: rgba(46, 204, 113, 0.3); --btn-text: #0a0a0a; }
+    [data-theme="blue"] { --accent: #2563eb; --accent-hover: #60a5fa; --glow: rgba(37, 99, 235, 0.34); --btn-text: #ffffff; }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: "Inter", "Segoe UI", system-ui, sans-serif; }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      padding: 28px 16px 64px;
+      line-height: 1.65;
+      overflow-x: hidden;
+      transition: background-color 0.45s ease, color 0.35s ease;
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      body, a, button, input, textarea { cursor: none; }
+      .cursor-dot, .cursor-ring {
+        position: fixed;
+        top: 0;
+        left: 0;
+        pointer-events: none;
+        z-index: 99999;
+        transform: translate(-50%, -50%);
+        border-radius: 50%;
+      }
+      .cursor-dot {
+        width: 7px;
+        height: 7px;
+        background: var(--accent-hover);
+        box-shadow: 0 0 10px var(--accent);
+      }
+      .cursor-ring {
+        width: 32px;
+        height: 32px;
+        border: 1.5px solid var(--accent);
+        opacity: 0.7;
+        transition: width 0.2s ease, height 0.2s ease, border-color 0.2s ease, opacity 0.2s ease;
+      }
+      .cursor-ring.hovered {
+        width: 48px;
+        height: 48px;
+        border-color: var(--accent-hover);
+        opacity: 1;
+        background: rgba(255, 255, 255, 0.04);
+      }
+    }
+    @media (hover: none), (pointer: coarse) {
+      .cursor-dot, .cursor-ring { display: none; }
+    }
+
+    #scroll-bar {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 3px;
+      width: 0%;
+      z-index: 1000;
+      background: linear-gradient(90deg, var(--accent), var(--accent-hover), var(--text));
+      box-shadow: 0 0 12px var(--accent);
+    }
+
+    #motion-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .aurora {
+      position: fixed;
+      inset: -20%;
+      pointer-events: none;
+      z-index: 0;
+      background:
+        radial-gradient(circle at 20% 25%, var(--glow) 0%, transparent 40%),
+        radial-gradient(circle at 80% 75%, var(--glow) 0%, transparent 42%);
+      filter: blur(60px);
+      animation: auroraDrift 14s ease-in-out infinite alternate;
+      opacity: 0.6;
+      transition: background 0.6s ease;
+    }
+
+    @keyframes auroraDrift {
+      0% { transform: translate(-4%, -3%) scale(1); }
+      50% { transform: translate(4%, 3%) scale(1.08); }
+      100% { transform: translate(-2%, 5%) scale(1.02); }
+    }
+
+    @keyframes textShimmer {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    @keyframes borderSweep {
+      0% { background-position: 0% 50%; }
+      100% { background-position: 200% 50%; }
+    }
+
+    @keyframes rippleExpand {
+      from { transform: translate(-50%, -50%) scale(0); opacity: 0.85; }
+      to { transform: translate(-50%, -50%) scale(8); opacity: 0; }
+    }
+
+    @keyframes blinkCaret {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0; }
+    }
+
+    @keyframes transZoomBlur {
+      0% { opacity: 0; transform: scale(0.92); filter: blur(12px); }
+      100% { opacity: 1; transform: scale(1); filter: blur(0); }
+    }
+
+    @keyframes transSlideLeft {
+      0% { opacity: 0; transform: translateX(65px); }
+      100% { opacity: 1; transform: translateX(0); }
+    }
+
+    @keyframes transFlip3D {
+      0% { opacity: 0; transform: perspective(1000px) rotateY(-18deg) translateY(16px); }
+      100% { opacity: 1; transform: perspective(1000px) rotateY(0deg) translateY(0); }
+    }
+
+    @keyframes transElasticDrop {
+      0% { opacity: 0; transform: translateY(-48px) scale(0.96); }
+      65% { opacity: 1; transform: translateY(8px) scale(1.01); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    @keyframes transCurtainWipe {
+      0% { opacity: 0; clip-path: inset(0 100% 0 0); transform: scale(0.98); }
+      100% { opacity: 1; clip-path: inset(0 0% 0 0); transform: scale(1); }
+    }
+
+    @keyframes transRotateScale {
+      0% { opacity: 0; transform: rotate(-2.5deg) scale(0.9) translateY(24px); }
+      100% { opacity: 1; transform: rotate(0deg) scale(1) translateY(0); }
+    }
+
+    @keyframes transRiseTilt {
+      0% { opacity: 0; transform: perspective(1000px) rotateX(16deg) translateY(40px) scale(0.94); }
+      100% { opacity: 1; transform: perspective(1000px) rotateX(0deg) translateY(0) scale(1); }
+    }
+
+    @keyframes popIn {
+      0% { opacity: 0; transform: scale(0.75) translateY(12px); }
+      100% { opacity: 1; transform: scale(1) translateY(0); }
+    }
+
+    @keyframes floatSoft {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-5px); }
+    }
+
+    @keyframes fadeSlideUp {
+      0% { opacity: 0; transform: translateY(18px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes slideInRow {
+      0% { opacity: 0; transform: translateX(-28px); }
+      100% { opacity: 1; transform: translateX(0); }
+    }
+
+    @keyframes bounceIn {
+      0% { opacity: 0; transform: scale(0.85) translateY(16px); }
+      60% { opacity: 1; transform: scale(1.04) translateY(-3px); }
+      100% { opacity: 1; transform: scale(1) translateY(0); }
+    }
+
+    @keyframes termGlow {
+      0% { box-shadow: 0 0 0 rgba(37, 99, 235, 0); }
+      50% { box-shadow: 0 0 26px var(--glow); }
+      100% { box-shadow: 0 0 0 rgba(37, 99, 235, 0); }
+    }
+
+    .shell {
+      position: relative;
+      z-index: 1;
+      max-width: 980px;
+      margin: 0 auto;
+      display: grid;
+      gap: 20px;
+    }
+
+    .top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      padding: 12px 18px;
+      background-color: var(--layer);
+      backdrop-filter: blur(14px);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+    }
+
+    .top-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .top-label {
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      background: linear-gradient(90deg, var(--accent), var(--accent-hover), var(--text), var(--accent));
+      background-size: 200% auto;
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      animation: textShimmer 4s linear infinite;
+    }
+
+    .live-badge {
+      font-size: 0.75rem;
+      color: var(--muted);
+      background: var(--layer-elevated);
+      border: 1px solid var(--border);
+      padding: 3px 9px;
+      border-radius: 999px;
+    }
+
+    .controls { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .theme-switcher { display: flex; gap: 6px; margin-right: 4px; }
+
+    .theme-btn {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      border: 2px solid transparent;
+      cursor: pointer;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+
+    .theme-btn:hover, .theme-btn.active { transform: scale(1.22); border-color: var(--text); }
+    .theme-btn.red { background: #e63946; }
+    .theme-btn.gold { background: #d4af37; }
+    .theme-btn.green { background: #2ecc71; }
+    .theme-btn.blue { background: #2563eb; }
+
+    .pill-btn {
+      padding: 5px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--layer-elevated);
+      color: var(--text);
+      font-size: 0.76rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: border-color 0.2s ease, background-color 0.2s ease, color 0.2s ease, transform 0.15s ease;
+    }
+
+    .pill-btn:hover { border-color: var(--accent); transform: translateY(-1px); }
+    .pill-btn.active { background: var(--accent); border-color: var(--accent); color: var(--btn-text); }
+
+    .page-nav {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+      padding: 10px 14px;
+      background-color: var(--layer);
+      backdrop-filter: blur(14px);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      transition: opacity 0.3s ease, transform 0.3s ease;
+    }
+
+    body[data-nav="off"] .page-nav {
+      display: none;
+    }
+
+    .nav-btn {
+      padding: 7px 14px;
+      border-radius: 9px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--muted);
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.22s ease;
+    }
+
+    .nav-btn:hover {
+      color: var(--text);
+      border-color: var(--border);
+      background: var(--layer-elevated);
+    }
+
+    .nav-btn.active {
+      color: var(--btn-text);
+      background: var(--accent);
+      border-color: var(--accent);
+      box-shadow: 0 0 14px var(--glow);
+    }
+
+    .side-dots {
+      position: fixed;
+      right: 18px;
+      top: 50%;
+      transform: translateY(-50%);
+      display: none;
+      flex-direction: column;
+      gap: 10px;
+      z-index: 900;
+    }
+
+    body[data-nav="off"] .side-dots {
+      display: flex;
+    }
+
+    .side-dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      border: 1px solid var(--accent);
+      background: var(--layer);
+      padding: 0;
+      transition: transform 0.2s ease, background-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .side-dot.active, .side-dot:hover {
+      background: var(--accent);
+      transform: scale(1.35);
+      box-shadow: 0 0 10px var(--glow);
+    }
+
+    .pages-wrap {
+      display: grid;
+      gap: 20px;
+      perspective: 1200px;
+    }
+
+    .layer {
+      position: relative;
+      background-color: var(--layer);
+      backdrop-filter: blur(14px);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 26px;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.24);
+      overflow: hidden;
+      transform-style: preserve-3d;
+      transition: transform 0.16s ease-out, border-color 0.25s ease, box-shadow 0.25s ease;
+      --mx: 50%;
+      --my: 50%;
+    }
+
+    body[data-nav="on"] .layer { display: none; }
+    body[data-nav="on"] .layer.page-active { display: block; }
+    body[data-nav="on"] .hero-layer.page-active { display: grid; }
+
+    .layer.page-active[data-transition="zoom-blur"] { animation: transZoomBlur 0.65s cubic-bezier(0.22, 1, 0.36, 1) both; }
+    .layer.page-active[data-transition="slide-left"] { animation: transSlideLeft 0.6s cubic-bezier(0.22, 1, 0.36, 1) both; }
+    .layer.page-active[data-transition="flip-3d"] { animation: transFlip3D 0.7s cubic-bezier(0.22, 1, 0.36, 1) both; }
+    .layer.page-active[data-transition="rise-tilt"] { animation: transRiseTilt 0.7s cubic-bezier(0.22, 1, 0.36, 1) both; }
+    .layer.page-active[data-transition="elastic-drop"] { animation: transElasticDrop 0.75s cubic-bezier(0.34, 1.56, 0.64, 1) both; }
+    .layer.page-active[data-transition="curtain-wipe"] { animation: transCurtainWipe 0.65s cubic-bezier(0.22, 1, 0.36, 1) both; }
+    .layer.page-active[data-transition="rotate-scale"] { animation: transRotateScale 0.65s cubic-bezier(0.22, 1, 0.36, 1) both; }
+
+    body[data-nav="off"] .layer {
+      display: block;
+      opacity: 0;
+      transform: translateY(28px) scale(0.98);
+      filter: blur(4px);
+      transition: opacity 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+                  transform 0.65s cubic-bezier(0.22, 1, 0.36, 1),
+                  filter 0.65s ease,
+                  border-color 0.25s ease,
+                  box-shadow 0.25s ease;
+    }
+
+    body[data-nav="off"] .hero-layer { display: grid; }
+    body[data-nav="off"] .layer.revealed { opacity: 1; transform: translateY(0) scale(1); filter: blur(0); }
+
+    .layer::before {
+      content: "";
+      position: absolute;
+      inset: 0 0 auto 0;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, var(--accent), var(--accent-hover), transparent);
+      background-size: 200% auto;
+      animation: borderSweep 3.5s linear infinite;
+      z-index: 2;
+    }
+
+    .layer::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(380px circle at var(--mx) var(--my), var(--glow), transparent 60%);
+      opacity: 0;
+      transition: opacity 0.3s ease;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .layer:hover::after { opacity: 0.52; }
+    .layer:hover { border-color: var(--accent); box-shadow: 0 18px 40px rgba(0, 0, 0, 0.36), 0 0 28px var(--glow); }
+    .layer > * { position: relative; z-index: 1; }
+
+    .layer.page-active .anim-stat, .layer.revealed .anim-stat { animation: popIn 0.55s cubic-bezier(0.34, 1.56, 0.64, 1) both; }
+    .anim-stat:nth-child(1) { animation-delay: 0.12s; }
+    .anim-stat:nth-child(2) { animation-delay: 0.24s; }
+    .anim-stat:nth-child(3) { animation-delay: 0.36s; }
+
+    .layer.page-active .anim-bio, .layer.revealed .anim-bio { animation: fadeSlideUp 0.65s ease both; animation-delay: 0.12s; }
+
+    .layer.page-active .anim-about-card, .layer.revealed .anim-about-card { animation: bounceIn 0.6s ease both; }
+    .anim-about-card:nth-child(1) { animation-delay: 0.18s; }
+    .anim-about-card:nth-child(2) { animation-delay: 0.3s; }
+    .anim-about-card:nth-child(3) { animation-delay: 0.42s; }
+
+    .layer.page-active .skill-row, .layer.revealed .skill-row { animation: slideInRow 0.55s ease both; }
+    .skill-row:nth-child(1) { animation-delay: 0.1s; }
+    .skill-row:nth-child(2) { animation-delay: 0.22s; }
+    .skill-row:nth-child(3) { animation-delay: 0.34s; }
+    .skill-row:nth-child(4) { animation-delay: 0.46s; }
+
+    .layer.page-active .project-card, .layer.revealed .project-card { animation: bounceIn 0.6s ease both; }
+    .project-card:nth-child(1) { animation-delay: 0.1s; }
+    .project-card:nth-child(2) { animation-delay: 0.22s; }
+    .project-card:nth-child(3) { animation-delay: 0.34s; }
+
+    .layer.page-active .edu-item, .layer.revealed .edu-item { animation: fadeSlideUp 0.6s cubic-bezier(0.22, 1, 0.36, 1) both; }
+    .edu-item:nth-child(1) { animation-delay: 0.12s; }
+    .edu-item:nth-child(2) { animation-delay: 0.26s; }
+    .edu-item:nth-child(3) { animation-delay: 0.4s; }
+
+    .layer.page-active .terminal-box, .layer.revealed .terminal-box { animation: termGlow 1.2s ease 0.25s; }
+
+    .layer.page-active .anim-connect, .layer.revealed .anim-connect { animation: bounceIn 0.55s ease both; }
+    .anim-connect:nth-child(1) { animation-delay: 0.1s; }
+    .anim-connect:nth-child(2) { animation-delay: 0.2s; }
+    .anim-connect:nth-child(3) { animation-delay: 0.3s; }
+
+    .hero-layer {
+      border-top: 4px solid var(--accent);
+      grid-template-columns: minmax(270px, 310px) 1fr;
+      align-items: center;
+      gap: 28px;
+    }
+
+    @media (max-width: 720px) {
+      .hero-layer { grid-template-columns: 1fr; justify-items: center; text-align: center; }
+    }
+
+    .portrait-flip-wrap {
+      width: 300px;
+      height: 300px;
+      perspective: 1200px;
+      cursor: pointer;
+    }
+
+    .portrait-flip-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transform-style: preserve-3d;
+      transition: transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .portrait-flip-wrap.flipped .portrait-flip-inner {
+      transform: rotateY(180deg);
+    }
+
+    .portrait-face {
+      position: absolute;
+      inset: 0;
+      border-radius: 16px;
+      overflow: hidden;
+      backface-visibility: hidden;
+      border: 1px solid var(--border);
+      box-shadow: inset 0 0 24px rgba(0, 0, 0, 0.45), 0 0 24px var(--glow);
+      background: var(--layer-elevated);
+    }
+
+    .portrait-back {
+      transform: rotateY(180deg);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      padding: 22px;
+      background: linear-gradient(145deg, var(--layer-elevated), var(--bg));
+      border-color: var(--accent);
+    }
+
+    .id-chip {
+      display: inline-block;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.7rem;
+      letter-spacing: 0.12em;
+      color: var(--accent);
+      border: 1px solid var(--accent);
+      padding: 3px 8px;
+      border-radius: 6px;
+      align-self: flex-start;
+    }
+
+    .id-details { display: grid; gap: 6px; font-size: 0.86rem; text-align: left; }
+    .id-details span { color: var(--muted); }
+    .id-details strong { color: var(--text); }
+
+    .id-qr {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-top: 1px dashed var(--border);
+      padding-top: 10px;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.72rem;
+      color: var(--muted);
+    }
+
+    .qr-grid {
+      width: 44px;
+      height: 44px;
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 2px;
+    }
+
+    .qr-grid i { display: block; border-radius: 1px; background: var(--accent); }
+    .qr-grid i.off { background: transparent; }
+
+    .tile-grid {
+      width: 100%;
+      height: 100%;
+      display: grid;
+      grid-template-columns: repeat(15, 1fr);
+      grid-template-rows: repeat(15, 1fr);
+      perspective: 1000px;
+    }
+
+    .photo-tile {
+      width: 100%;
+      height: 100%;
+      background-image: url("photo.jpg");
+      background-size: 300px 300px;
+      background-repeat: no-repeat;
+      will-change: transform, opacity;
+      backface-visibility: hidden;
+    }
+
+    .stage-overlay {
+      position: absolute;
+      inset: auto 0 0 0;
+      padding: 8px 10px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+      background: linear-gradient(transparent, rgba(5, 7, 13, 0.92));
+      font-size: 0.68rem;
+      color: #dbeafe;
+      z-index: 5;
+    }
+
+    .stage-btns { display: flex; gap: 4px; }
+
+    .replay-btn {
+      padding: 3px 7px;
+      border-radius: 5px;
+      border: 1px solid var(--accent);
+      background: rgba(14, 20, 34, 0.9);
+      color: #ffffff;
+      font-size: 0.66rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .replay-btn:hover { background: var(--accent); }
+
+    h1 {
+      font-family: "Playfair Display", Georgia, serif;
+      font-size: 2.6rem;
+      line-height: 1.12;
+      margin: 8px 0 6px;
+      background: linear-gradient(90deg, var(--text), var(--accent), var(--accent-hover), var(--text));
+      background-size: 250% auto;
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      animation: textShimmer 4.5s linear infinite;
+    }
+
+    .role-badge {
+      display: inline-block;
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--accent);
+      background: var(--layer-elevated);
+      border: 1px solid var(--accent);
+      padding: 4px 11px;
+      border-radius: 999px;
+      animation: floatSoft 3.5s ease-in-out infinite;
+    }
+
+    .typewriter-line {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.9rem;
+      color: var(--accent-hover);
+      margin-bottom: 10px;
+      min-height: 1.4em;
+    }
+    .caret {
+      display: inline-block;
+      width: 2px;
+      height: 1em;
+      background: var(--accent-hover);
+      vertical-align: middle;
+      margin-left: 2px;
+      animation: blinkCaret 0.8s step-end infinite;
+    }
+
+    .tagline { font-size: 0.96rem; color: var(--muted); margin-bottom: 12px; }
+    .flip-hint { font-size: 0.76rem; color: var(--accent-hover); margin-bottom: 14px; display: block; }
+
+    .stats-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+    .stat-card {
+      background: var(--layer-elevated);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px;
+      text-align: center;
+    }
+    .stat-num { font-size: 1.25rem; font-weight: 700; color: var(--accent); }
+    .stat-lbl { font-size: 0.68rem; color: var(--muted); text-transform: uppercase; letter-spacing: 0.06em; }
+
+    .about-highlights {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 12px;
+      margin-top: 16px;
+    }
+    .about-card {
+      background: var(--layer-elevated);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px;
+    }
+    .about-card h3 { font-size: 0.92rem; color: var(--accent); margin-bottom: 4px; }
+    .about-card p { font-size: 0.84rem; color: var(--muted); }
+
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 14px;
+    }
+    .project-card {
+      background: var(--layer-elevated);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+      transition: transform 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+    }
+    .project-card:hover {
+      transform: translateY(-5px);
+      border-color: var(--accent);
+      box-shadow: 0 12px 24px rgba(0,0,0,0.28), 0 0 16px var(--glow);
+    }
+    .project-card h3 { font-size: 1rem; color: var(--text); margin-bottom: 4px; }
+    .project-card p { font-size: 0.84rem; color: var(--muted); }
+    .tag-row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+    .tag {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.68rem;
+      padding: 2px 7px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      color: var(--accent-hover);
+      background: rgba(255,255,255,0.03);
+    }
+
+    .layer-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 14px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .layer-header h2 { font-family: "Playfair Display", Georgia, serif; font-size: 1.3rem; color: var(--accent); }
+    .layer-tag { font-size: 0.7rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.1em; color: var(--muted); }
+
+    .skills-grid { display: grid; gap: 12px; }
+    .skill-row { display: grid; gap: 5px; }
+    .skill-meta { display: flex; justify-content: space-between; font-size: 0.86rem; font-weight: 600; }
+    .skill-track { width: 100%; height: 9px; background: var(--layer-elevated); border-radius: 999px; overflow: hidden; border: 1px solid var(--border); }
+    .skill-fill { height: 100%; width: 0%; background: linear-gradient(90deg, var(--accent), var(--accent-hover)); border-radius: 999px; transition: width 1.1s cubic-bezier(0.22, 1, 0.36, 1); }
+
+    .edu-list { list-style: none; display: grid; gap: 12px; }
+    .edu-item {
+      background: var(--layer-elevated);
+      border: 1px solid var(--border);
+      border-left: 3px solid var(--accent);
+      border-radius: 10px;
+      padding: 13px 16px;
+      transition: transform 0.2s ease, border-color 0.2s ease;
+    }
+    .edu-item:hover { transform: translateX(6px); border-color: var(--accent); }
+    .edu-item p { font-size: 0.87rem; color: var(--muted); }
+
+    .terminal-box {
+      background: #070b14;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      overflow: hidden;
+      font-family: "JetBrains Mono", monospace;
+    }
+    .term-head {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 12px;
+      background: rgba(255, 255, 255, 0.04);
+      border-bottom: 1px solid var(--border);
+      font-size: 0.72rem;
+      color: #98a6be;
+    }
+    .term-dot { width: 9px; height: 9px; border-radius: 50%; }
+    .term-body {
+      padding: 14px;
+      max-height: 220px;
+      overflow-y: auto;
+      font-size: 0.82rem;
+      color: #dbeafe;
+      display: grid;
+      gap: 6px;
+    }
+    .term-line { white-space: pre-wrap; word-break: break-word; }
+    .term-prompt { color: var(--accent-hover); font-weight: 600; }
+    .term-input-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 14px 12px;
+      border-top: 1px solid rgba(255, 255, 255, 0.06);
+    }
+    .term-input {
+      flex: 1;
+      background: transparent;
+      border: none;
+      color: #f3f6fb;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 0.84rem;
+      outline: none;
+    }
+
+    .form-grid { display: grid; gap: 10px; margin-top: 12px; }
+    .input {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--layer-elevated);
+      color: var(--text);
+      font-size: 0.9rem;
+    }
+    .input:focus { outline: none; border-color: var(--accent); }
+
+    .btn-row { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
+    .cta-btn {
+      display: inline-block;
+      padding: 9px 18px;
+      border-radius: 8px;
+      background: var(--accent);
+      color: var(--btn-text);
+      border: none;
+      text-decoration: none;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.18s ease, background-color 0.2s ease;
+    }
+    .cta-btn:hover { background: var(--accent-hover); transform: translateY(-2px); }
+    .cta-btn.outline { background: transparent; border: 1px solid var(--accent); color: var(--accent); }
+    .cta-btn.outline:hover { background: var(--accent); color: var(--btn-text); }
+    .cta-btn.sm { padding: 6px 12px; font-size: 0.78rem; }
+
+    .cmd-modal, .proj-modal {
+      position: fixed;
+      inset: 0;
+      background: rgba(5, 7, 13, 0.74);
+      backdrop-filter: blur(6px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 2000;
+    }
+    .cmd-modal { align-items: flex-start; padding-top: 14vh; }
+    .cmd-modal.open, .proj-modal.open { display: flex; }
+    .cmd-box, .proj-box {
+      width: min(480px, 92vw);
+      background: var(--layer);
+      border: 1px solid var(--accent);
+      border-radius: 14px;
+      padding: 18px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.55);
+      display: grid;
+      gap: 10px;
+    }
+    .proj-box h3 { font-family: "Playfair Display", Georgia, serif; font-size: 1.3rem; color: var(--accent); }
+    .proj-box p { font-size: 0.9rem; color: var(--muted); }
+    .cmd-hint { font-size: 0.76rem; color: var(--muted); }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: var(--layer);
+      border: 1px solid var(--accent);
+      color: var(--text);
+      padding: 10px 16px;
+      border-radius: 10px;
+      font-size: 0.85rem;
+      opacity: 0;
+      transform: translateY(10px);
+      transition: opacity 0.25s ease, transform 0.25s ease;
+      z-index: 2500;
+      pointer-events: none;
+    }
+    .toast.show { opacity: 1; transform: translateY(0); }
+
+    .click-ripple {
+      position: fixed;
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      border: 2px solid var(--accent);
+      pointer-events: none;
+      z-index: 9999;
+      animation: rippleExpand 0.65s ease-out forwards;
+    }
+
+    footer { text-align: center; font-size: 0.8rem; color: var(--muted); }
+  </style>
+</head>
+<body data-nav="on">
+  <div class="cursor-dot" id="cursorDot" aria-hidden="true"></div>
+  <div class="cursor-ring" id="cursorRing" aria-hidden="true"></div>
+  <div id="scroll-bar"></div>
+  <div class="aurora" aria-hidden="true"></div>
+  <canvas id="motion-canvas" aria-hidden="true"></canvas>
+
+  <div class="side-dots" id="sideDots" aria-label="Section quick jump"></div>
+
+  <div class="shell">
+    <div class="top-bar">
+      <div class="top-left">
+        <span class="top-label">Mansi Sahu • Tech Matrix</span>
+        <span class="live-badge" id="greetingClock">Loading...</span>
+      </div>
+      <div class="controls">
+        <div class="theme-switcher" aria-label="Color theme switcher">
+          <button type="button" class="theme-btn red" data-theme="red" title="Red Theme"></button>
+          <button type="button" class="theme-btn gold" data-theme="gold" title="Gold Theme"></button>
+          <button type="button" class="theme-btn green" data-theme="green" title="Green Theme"></button>
+          <button type="button" class="theme-btn blue active" data-theme="blue" title="Blue Theme"></button>
+        </div>
+        <button type="button" id="soundToggleBtn" class="pill-btn">Sound: Off</button>
+        <button type="button" id="navToggleBtn" class="pill-btn active">Nav: On</button>
+        <button type="button" id="cycleBtn" class="pill-btn">Auto-Cycle</button>
+        <button type="button" id="bgModeBtn" class="pill-btn">BG: Nodes</button>
+        <button type="button" id="cmdBtn" class="pill-btn">Ctrl + K</button>
+        <button type="button" id="modeToggle" class="pill-btn">Light</button>
+      </div>
+    </div>
+
+    <nav class="page-nav" id="pageNav" aria-label="Page navigation">
+      <button type="button" class="nav-btn active" data-page="homePage">Home</button>
+      <button type="button" class="nav-btn" data-page="aboutPage">About</button>
+      <button type="button" class="nav-btn" data-page="skillsPage">Skills</button>
+      <button type="button" class="nav-btn" data-page="projectsPage">Projects</button>
+      <button type="button" class="nav-btn" data-page="eduPage">Education</button>
+      <button type="button" class="nav-btn" data-page="termPage">Terminal</button>
+      <button type="button" class="nav-btn" data-page="connectPage">Connect</button>
+    </nav>
+
+    <div class="pages-wrap">
+      <header class="layer hero-layer page-active revealed" id="homePage" data-transition="zoom-blur">
+        <div class="portrait-flip-wrap" id="flipCard" title="Click to flip hologram ID card">
+          <div class="portrait-flip-inner">
+            <div class="portrait-face portrait-front">
+              <div class="tile-grid" id="tileGrid" aria-label="Mansi Sahu assembled portrait"></div>
+              <div class="stage-overlay">
+                <span id="statusLabel">Assembling...</span>
+                <div class="stage-btns">
+                  <button type="button" id="waveBtn" class="replay-btn">Wave</button>
+                  <button type="button" id="vortexBtn" class="replay-btn">Vortex</button>
+                  <button type="button" id="replayBtn" class="replay-btn">Burst</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="portrait-face portrait-back">
+              <span class="id-chip">HOLO-ID // 2026</span>
+              <div class="id-details">
+                <div><span>Name:</span> <strong>Mansi Sahu</strong></div>
+                <div><span>Program:</span> <strong>B.Tech (Undergraduate)</strong></div>
+                <div><span>Focus:</span> <strong>Web Tech &amp; Software Dev</strong></div>
+                <div><span>Status:</span> <strong>Open to Collaborate</strong></div>
+                <div><span>Email:</span> <strong>mansi.sahu@example.com</strong></div>
+              </div>
+              <div class="id-qr">
+                <span>CLICK TO FLIP BACK</span>
+                <div class="qr-grid" id="qrGrid" aria-hidden="true"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div>
+          <span class="role-badge">Engineering Student</span>
+          <h1 id="decryptName" data-value="Mansi Sahu">Mansi Sahu</h1>
+          <div class="typewriter-line"><span id="roleType"></span><span class="caret" aria-hidden="true"></span></div>
+          <p class="tagline">Curious learner focused on software development, clean web architecture, and interactive front-end engineering.</p>
+          <span class="flip-hint">Click the portrait to flip the 3D hologram ID card, or use ← / → keys to switch pages.</span>
+          <div class="stats-row">
+            <div class="stat-card anim-stat"><div class="stat-num" data-target="1000">0</div><div class="stat-lbl">Live Nodes</div></div>
+            <div class="stat-card anim-stat"><div class="stat-num" data-target="225">0</div><div class="stat-lbl">Mag Tiles</div></div>
+            <div class="stat-card anim-stat"><div class="stat-num" data-target="7">0</div><div class="stat-lbl">Page FX</div></div>
+          </div>
+        </div>
+      </header>
+
+      <section class="layer" id="aboutPage" data-transition="slide-left">
+        <div class="layer-header"><h2>About Me</h2><span class="layer-tag">Slide Transition</span></div>
+        <p class="anim-bio">I am Mansi Sahu, an undergraduate student driven by a strong interest in computer science, web technologies, and structured problem-solving. I enjoy building responsive, well-organized projects and continuously refining both my technical foundation and design sense.</p>
+        <div class="about-highlights">
+          <div class="about-card anim-about-card">
+            <h3>Clean Architecture</h3>
+            <p>Focused on semantic HTML, maintainable CSS, and modular JavaScript patterns.</p>
+          </div>
+          <div class="about-card anim-about-card">
+            <h3>Interactive UI</h3>
+            <p>Passionate about smooth micro-interactions, animations, and responsive layouts.</p>
+          </div>
+          <div class="about-card anim-about-card">
+            <h3>Problem Solving</h3>
+            <p>Continuously strengthening algorithmic thinking and structured debugging habits.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="layer" id="skillsPage" data-transition="flip-3d">
+        <div class="layer-header"><h2>Technical Skills</h2><span class="layer-tag">3D Flip Transition</span></div>
+        <div class="skills-grid">
+          <div class="skill-row"><div class="skill-meta"><span>HTML5 &amp; Semantic Structure</span><span>90%</span></div><div class="skill-track"><div class="skill-fill" data-level="90%"></div></div></div>
+          <div class="skill-row"><div class="skill-meta"><span>CSS3 Animations &amp; Layout</span><span>84%</span></div><div class="skill-track"><div class="skill-fill" data-level="84%"></div></div></div>
+          <div class="skill-row"><div class="skill-meta"><span>JavaScript &amp; DOM Systems</span><span>78%</span></div><div class="skill-track"><div class="skill-fill" data-level="78%"></div></div></div>
+          <div class="skill-row"><div class="skill-meta"><span>Problem Solving &amp; Logic</span><span>82%</span></div><div class="skill-track"><div class="skill-fill" data-level="82%"></div></div></div>
+        </div>
+      </section>
+
+      <section class="layer" id="projectsPage" data-transition="rise-tilt">
+        <div class="layer-header"><h2>Selected Projects</h2><span class="layer-tag">Rise Tilt Transition</span></div>
+        <div class="projects-grid">
+          <article class="project-card">
+            <div>
+              <h3>Tech Matrix Portfolio</h3>
+              <p>Interactive multi-page introduction with 3D hologram ID flip, magnetic tile assembly, and multi-theme engine.</p>
+              <div class="tag-row"><span class="tag">HTML5</span><span class="tag">CSS3</span><span class="tag">Canvas</span></div>
+            </div>
+            <button type="button" class="cta-btn sm outline proj-detail-btn" data-title="Tech Matrix Portfolio" data-desc="A single-file interactive portfolio featuring 7 distinct page transitions, 3 canvas background engines (Nodes, Matrix, Stars), 225 magnetic photo tiles, a built-in CLI terminal, and full keyboard/command palette support." data-tags="HTML5 • CSS3 • JavaScript • Canvas API">View Details</button>
+          </article>
+          <article class="project-card">
+            <div>
+              <h3>Smart Task Organizer</h3>
+              <p>Minimalist browser task tracker with priority tags, category filtering, and instant local storage persistence.</p>
+              <div class="tag-row"><span class="tag">JavaScript</span><span class="tag">LocalStorage</span><span class="tag">UI</span></div>
+            </div>
+            <button type="button" class="cta-btn sm outline proj-detail-btn" data-title="Smart Task Organizer" data-desc="Built to streamline daily study schedules with clean cards, completion toggles, and zero external dependencies so everything loads instantaneously." data-tags="JavaScript • DOM • LocalStorage">View Details</button>
+          </article>
+          <article class="project-card">
+            <div>
+              <h3>Interactive Study Hub</h3>
+              <p>Responsive web layout showcasing structured notes, animated progress indicators, and dark/light accessibility.</p>
+              <div class="tag-row"><span class="tag">Responsive</span><span class="tag">Grid</span><span class="tag">A11y</span></div>
+            </div>
+            <button type="button" class="cta-btn sm outline proj-detail-btn" data-title="Interactive Study Hub" data-desc="A clean documentation-style webpage focused on readability, keyboard navigation, and smooth section transitions across desktop and mobile screens." data-tags="HTML5 • CSS Grid • Accessibility">View Details</button>
+          </article>
+        </div>
+      </section>
+
+      <section class="layer" id="eduPage" data-transition="elastic-drop">
+        <div class="layer-header"><h2>Education</h2><span class="layer-tag">Elastic Drop Transition</span></div>
+        <ul class="edu-list">
+          <li class="edu-item"><h3>Bachelor of Technology (B.Tech)</h3><p>Undergraduate Degree • Focused on programming, web development, and core computing fundamentals.</p></li>
+          <li class="edu-item"><h3>Higher Secondary Education (Class XII)</h3><p>Completed with a focus on Science and Mathematics.</p></li>
+          <li class="edu-item"><h3>Secondary Education (Class X)</h3><p>Strong academic foundation in analytical and technical subjects.</p></li>
+        </ul>
+      </section>
+
+      <section class="layer" id="termPage" data-transition="curtain-wipe">
+        <div class="layer-header"><h2>Interactive Terminal</h2><span class="layer-tag">Curtain Wipe Transition</span></div>
+        <div class="terminal-box">
+          <div class="term-head">
+            <span class="term-dot" style="background:#ef4444;"></span>
+            <span class="term-dot" style="background:#f59e0b;"></span>
+            <span class="term-dot" style="background:#22c55e;"></span>
+            <span style="margin-left:6px;">mansi@portfolio:~</span>
+          </div>
+          <div class="term-body" id="termBody">
+            <div class="term-line">Welcome to Mansi Sahu's interactive CLI. Type <strong>help</strong> to see available commands.</div>
+          </div>
+          <div class="term-input-row">
+            <span class="term-prompt">$</span>
+            <input id="termInput" class="term-input" type="text" placeholder="whoami, skills, projects, education, hobbies, contact, clear" autocomplete="off" />
+          </div>
+        </div>
+      </section>
+
+      <section class="layer" id="connectPage" data-transition="rotate-scale">
+        <div class="layer-header"><h2>Connect &amp; Message</h2><span class="layer-tag">Rotate &amp; Scale Transition</span></div>
+        <div class="btn-row">
+          <a href=https://github.com/mansisahu963-cyber" target="_blank" rel="noopener noreferrer" class="cta-btn anim-connect">GitHub</a>
+          <a href="https://www.linkedin.com/in/your-username" target="_blank" rel="noopener noreferrer" class="cta-btn outline anim-connect">LinkedIn</a>
+          <button type="button" id="copyEmailBtn" class="cta-btn outline anim-connect">Copy Email</button>
+        </div>
+        <form class="form-grid" id="msgForm">
+          <input class="input" type="text" placeholder="Your name" required />
+          <input class="input" type="email" placeholder="Your email" required />
+          <textarea class="input" rows="3" placeholder="Write a short message..." required></textarea>
+          <button type="submit" class="cta-btn" style="justify-self: start;">Send Message</button>
+        </form>
+      </section>
+    </div>
+
+    <footer>&copy; 2026 Mansi Sahu. All rights reserved.</footer>
+  </div>
+
+  <div class="cmd-modal" id="cmdModal">
+    <div class="cmd-box">
+      <input class="input" id="cmdInput" type="text" placeholder="home, about, skills, projects, edu, terminal, connect, nav, sound, red, gold, green, blue, light, dark, cycle" />
+      <p class="cmd-hint">Press Enter to run command or Escape to close. Use ← / → or keys 1–7 to switch pages.</p>
+    </div>
+  </div>
+
+  <div class="proj-modal" id="projModal">
+    <div class="proj-box">
+      <h3 id="projModalTitle">Project Title</h3>
+      <p id="projModalTags" style="font-family:'JetBrains Mono',monospace;font-size:0.76rem;color:var(--accent-hover);"></p>
+      <p id="projModalDesc"></p>
+      <button type="button" class="cta-btn sm" id="closeProjModal" style="justify-self:end;">Close</button>
+    </div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const root = document.documentElement;
+    const body = document.body;
+    const modeToggle = document.getElementById("modeToggle");
+    const themeBtns = document.querySelectorAll(".theme-btn");
+    const cycleBtn = document.getElementById("cycleBtn");
+    const bgModeBtn = document.getElementById("bgModeBtn");
+    const navToggleBtn = document.getElementById("navToggleBtn");
+    const soundToggleBtn = document.getElementById("soundToggleBtn");
+    const navBtns = document.querySelectorAll(".nav-btn");
+    const pages = Array.from(document.querySelectorAll(".layer"));
+    const pageIds = pages.map((p) => p.id);
+    const sideDots = document.getElementById("sideDots");
+    const scrollBar = document.getElementById("scroll-bar");
+    const toast = document.getElementById("toast");
+
+    const themes = ["blue", "gold", "red", "green"];
+    let cycleTimer = null;
+    let navEnabled = true;
+    let soundEnabled = false;
+    let currentPageIdx = 0;
+
+    let audioCtx = null;
+    function playTone(freq = 520, duration = 0.06, type = "sine") {
+      if (!soundEnabled) return;
+      if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = type;
+      osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+      gain.gain.setValueAtTime(0.04, audioCtx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + duration);
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start();
+      osc.stop(audioCtx.currentTime + duration);
+    }
+
+    function toggleSound() {
+      soundEnabled = !soundEnabled;
+      soundToggleBtn.classList.toggle("active", soundEnabled);
+      soundToggleBtn.textContent = soundEnabled ? "Sound: On" : "Sound: Off";
+      if (soundEnabled) playTone(660, 0.08, "triangle");
+      showToast(soundEnabled ? "UI sound enabled" : "UI sound muted");
+    }
+    soundToggleBtn.addEventListener("click", toggleSound);
+
+    function showToast(msg) {
+      toast.textContent = msg;
+      toast.classList.add("show");
+      setTimeout(() => toast.classList.remove("show"), 2000);
+    }
+
+    function applyMode(mode) {
+      root.setAttribute("data-mode", mode);
+      modeToggle.textContent = mode === "dark" ? "Light" : "Dark";
+      localStorage.setItem("mansi-mode", mode);
+      playTone(440, 0.05);
+    }
+
+    function applyTheme(theme) {
+      root.setAttribute("data-theme", theme);
+      themeBtns.forEach((btn) => btn.classList.toggle("active", btn.dataset.theme === theme));
+      localStorage.setItem("mansi-theme", theme);
+      playTone(580, 0.05);
+    }
+
+    function runCounters() {
+      document.querySelectorAll(".stat-num[data-target]").forEach((el) => {
+        const target = parseInt(el.dataset.target, 10);
+        const startTime = performance.now();
+        const duration = 900;
+        function tick(now) {
+          const progress = Math.min(1, (now - startTime) / duration);
+          const eased = 1 - Math.pow(1 - progress, 3);
+          el.textContent = Math.floor(eased * target).toLocaleString();
+          if (progress < 1) requestAnimationFrame(tick);
+        }
+        requestAnimationFrame(tick);
+      });
+    }
+
+    const roles = ["Engineering Student", "Front-End Developer", "UI Enthusiast", "Problem Solver"];
+    const roleEl = document.getElementById("roleType");
+    let roleIdx = 0, charIdx = 0, deleting = false;
+    function typeRoleLoop() {
+      const word = roles[roleIdx];
+      roleEl.textContent = deleting ? word.slice(0, --charIdx) : word.slice(0, ++charIdx);
+      let delay = deleting ? 45 : 90;
+      if (!deleting && charIdx === word.length) { deleting = true; delay = 1400; }
+      else if (deleting && charIdx === 0) { deleting = false; roleIdx = (roleIdx + 1) % roles.length; delay = 320; }
+      setTimeout(typeRoleLoop, delay);
+    }
+    typeRoleLoop();
+
+    function animateSkillBars(container) {
+      container.querySelectorAll(".skill-fill").forEach((f) => {
+        f.style.width = "0%";
+        void f.offsetWidth;
+        setTimeout(() => { f.style.width = f.dataset.level; }, 120);
+      });
+    }
+
+    function showPage(pageId) {
+      if (!navEnabled) setNavState(true);
+      const idx = pageIds.indexOf(pageId);
+      if (idx !== -1) currentPageIdx = idx;
+      pages.forEach((p) => {
+        p.classList.remove("page-active");
+        p.style.transform = "";
+        if (p.id === pageId) {
+          void p.offsetWidth;
+          p.classList.add("page-active");
+          if (pageId === "skillsPage") animateSkillBars(p);
+          if (pageId === "homePage") { runDecrypt(); runCounters(); }
+        }
+      });
+      navBtns.forEach((b) => b.classList.toggle("active", b.dataset.page === pageId));
+      playTone(490 + currentPageIdx * 40, 0.07, "triangle");
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    function setNavState(on) {
+      navEnabled = on;
+      body.setAttribute("data-nav", on ? "on" : "off");
+      navToggleBtn.classList.toggle("active", on);
+      navToggleBtn.textContent = on ? "Nav: On" : "Nav: Off";
+      if (!on) {
+        pages.forEach((p) => { p.classList.add("revealed"); p.style.transform = ""; });
+        animateSkillBars(document.getElementById("skillsPage"));
+        runCounters();
+        showToast("Navigation off (Single-page view)");
+      } else {
+        showToast("Navigation on (Multi-page view)");
+      }
+      playTone(on ? 620 : 380, 0.06);
+    }
+
+    navToggleBtn.addEventListener("click", () => setNavState(!navEnabled));
+    navBtns.forEach((btn) => btn.addEventListener("click", () => showPage(btn.dataset.page)));
+
+    pages.forEach((p, idx) => {
+      const dot = document.createElement("button");
+      dot.type = "button";
+      dot.className = "side-dot" + (idx === 0 ? " active" : "");
+      dot.title = p.querySelector("h2, h1")?.textContent || p.id;
+      dot.addEventListener("click", () => {
+        p.scrollIntoView({ behavior: "smooth", block: "center" });
+        playTone(540, 0.05);
+      });
+      sideDots.appendChild(dot);
+    });
+    const dotButtons = Array.from(sideDots.querySelectorAll(".side-dot"));
+
+    function toggleCycle() {
+      if (cycleTimer) {
+        clearInterval(cycleTimer);
+        cycleTimer = null;
+        cycleBtn.classList.remove("active");
+        cycleBtn.textContent = "Auto-Cycle";
+        showToast("Auto-cycle paused");
+      } else {
+        cycleBtn.classList.add("active");
+        cycleBtn.textContent = "Cycling...";
+        cycleTimer = setInterval(() => {
+          const idx = themes.indexOf(root.getAttribute("data-theme"));
+          applyTheme(themes[(idx + 1) % themes.length]);
+        }, 3000);
+        showToast("Auto-cycle started");
+      }
+    }
+
+    modeToggle.addEventListener("click", () => applyMode(root.getAttribute("data-mode") === "dark" ? "light" : "dark"));
+    themeBtns.forEach((btn) => btn.addEventListener("click", () => applyTheme(btn.dataset.theme)));
+    cycleBtn.addEventListener("click", toggleCycle);
+    applyMode(localStorage.getItem("mansi-mode") || "dark");
+    applyTheme(localStorage.getItem("mansi-theme") || "blue");
+
+    function updateClock() {
+      const now = new Date();
+      const h = now.getHours();
+      const greet = h < 12 ? "Good Morning" : h < 17 ? "Good Afternoon" : "Good Evening";
+      document.getElementById("greetingClock").textContent = `${greet} • ${now.toLocaleTimeString()}`;
+    }
+    updateClock();
+    setInterval(updateClock, 1000);
+
+    const decryptEl = document.getElementById("decryptName");
+    const chars = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789#$%";
+    let decryptIv = null;
+    function runDecrypt() {
+      if (decryptIv) clearInterval(decryptIv);
+      const target = decryptEl.dataset.value;
+      let iter = 0;
+      decryptIv = setInterval(() => {
+        decryptEl.textContent = target.split("").map((ch, i) => {
+          if (ch === " ") return " ";
+          if (i < iter) return target[i];
+          return chars[Math.floor(Math.random() * chars.length)];
+        }).join("");
+        iter += 0.35;
+        if (iter >= target.length) clearInterval(decryptIv);
+      }, 36);
+    }
+    runDecrypt();
+    runCounters();
+
+    window.addEventListener("scroll", () => {
+      const h = document.documentElement;
+      scrollBar.style.width = `${(h.scrollTop / Math.max(1, h.scrollHeight - h.clientHeight)) * 100}%`;
+    });
+
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting && !navEnabled) {
+          entry.target.classList.add("revealed");
+          const idx = pages.indexOf(entry.target);
+          dotButtons.forEach((d, i) => d.classList.toggle("active", i === idx));
+          if (entry.target.id === "skillsPage") animateSkillBars(entry.target);
+        }
+      });
+    }, { threshold: 0.25 });
+
+    pages.forEach((layer) => {
+      revealObserver.observe(layer);
+      layer.addEventListener("mousemove", (e) => {
+        const rect = layer.getBoundingClientRect();
+        const x = e.clientX - rect.left;
+        const y = e.clientY - rect.top;
+        layer.style.setProperty("--mx", `${x}px`);
+        layer.style.setProperty("--my", `${y}px`);
+        const rx = ((y - rect.height / 2) / rect.height) * -3.5;
+        const ry = ((x - rect.width / 2) / rect.width) * 3.5;
+        layer.style.transform = `perspective(1200px) rotateX(${rx}deg) rotateY(${ry}deg)`;
+      });
+      layer.addEventListener("mouseleave", () => {
+        layer.style.transform = "";
+      });
+    });
+
+    const cursorDot = document.getElementById("cursorDot");
+    const cursorRing = document.getElementById("cursorRing");
+    let ringX = window.innerWidth / 2, ringY = window.innerHeight / 2;
+    let targetX = ringX, targetY = ringY;
+    window.addEventListener("mousemove", (e) => {
+      targetX = e.clientX;
+      targetY = e.clientY;
+      cursorDot.style.left = `${targetX}px`;
+      cursorDot.style.top = `${targetY}px`;
+    });
+    function moveRing() {
+      ringX += (targetX - ringX) * 0.16;
+      ringY += (targetY - ringY) * 0.16;
+      cursorRing.style.left = `${ringX}px`;
+      cursorRing.style.top = `${ringY}px`;
+      requestAnimationFrame(moveRing);
+    }
+    moveRing();
+    document.addEventListener("mouseover", (e) => {
+      const interactive = e.target.closest("button, a, .portrait-flip-wrap, .project-card, input, textarea");
+      cursorRing.classList.toggle("hovered", Boolean(interactive));
+    });
+
+    const qrGrid = document.getElementById("qrGrid");
+    [1,1,1,0,1, 1,0,1,1,0, 1,1,0,1,1, 0,1,1,0,1, 1,0,1,1,1].forEach((on) => {
+      const cell = document.createElement("i");
+      if (!on) cell.className = "off";
+      qrGrid.appendChild(cell);
+    });
+
+    const flipCard = document.getElementById("flipCard");
+    flipCard.addEventListener("click", (e) => {
+      if (e.target.closest(".replay-btn")) return;
+      flipCard.classList.toggle("flipped");
+      playTone(flipCard.classList.contains("flipped") ? 720 : 480, 0.08, "triangle");
+    });
+
+    const tileGrid = document.getElementById("tileGrid");
+    const statusLabel = document.getElementById("statusLabel");
+    const cols = 15, rows = 15, tileSize = 20;
+    const tiles = [];
+
+    for (let r = 0; r < rows; r++) {
+      for (let c = 0; c < cols; c++) {
+        const el = document.createElement("div");
+        el.className = "photo-tile";
+        el.style.backgroundPosition = `-${c * tileSize}px -${r * tileSize}px`;
+        tileGrid.appendChild(el);
+        tiles.push({ el, r, c, cx: c * tileSize + tileSize / 2, cy: r * tileSize + tileSize / 2 });
+      }
+    }
+
+    let assembled = false;
+    function assembleBurst() {
+      assembled = false;
+      statusLabel.textContent = "Burst assembling...";
+      tiles.forEach(({ el }) => {
+        el.style.transition = "none";
+        const a = Math.random() * Math.PI * 2;
+        const d = 260 + Math.random() * 320;
+        el.style.opacity = "0";
+        el.style.transform = `translate3d(${Math.cos(a) * d}px, ${Math.sin(a) * d}px, 100px) rotate(${(Math.random() - 0.5) * 360}deg) scale(0.3)`;
+      });
+      void tileGrid.offsetWidth;
+      tiles.forEach(({ el }) => {
+        const delay = Math.floor(Math.random() * 650);
+        el.style.transition = `transform 1.1s cubic-bezier(0.16, 1, 0.3, 1) ${delay}ms, opacity 0.65s ease ${delay}ms`;
+        el.style.opacity = "1";
+        el.style.transform = "translate3d(0, 0, 0) rotate(0deg) scale(1)";
+      });
+      setTimeout(() => { assembled = true; statusLabel.textContent = "Hover to repel"; }, 1800);
+    }
+
+    function assembleVortex() {
+      assembled = false;
+      statusLabel.textContent = "Vortex spin...";
+      tiles.forEach(({ el, r, c }) => {
+        const dx = c - cols / 2, dy = r - rows / 2;
+        const a = Math.atan2(dy, dx) + Math.PI * 1.5;
+        const rad = Math.hypot(dx, dy) * 38 + 120;
+        el.style.transition = "none";
+        el.style.opacity = "0";
+        el.style.transform = `translate3d(${Math.cos(a) * rad}px, ${Math.sin(a) * rad}px, 0) rotate(540deg) scale(0.2)`;
+      });
+      void tileGrid.offsetWidth;
+      tiles.forEach(({ el, r, c }) => {
+        const delay = Math.floor(Math.hypot(c - cols / 2, r - rows / 2) * 70);
+        el.style.transition = `transform 1.15s cubic-bezier(0.22, 1, 0.36, 1) ${delay}ms, opacity 0.6s ease ${delay}ms`;
+        el.style.opacity = "1";
+        el.style.transform = "translate3d(0, 0, 0) rotate(0deg) scale(1)";
+      });
+      setTimeout(() => { assembled = true; statusLabel.textContent = "Hover to repel"; }, 1900);
+    }
+
+    function assembleWave() {
+      assembled = false;
+      statusLabel.textContent = "Wave ripple...";
+      tiles.forEach(({ el }) => {
+        el.style.transition = "none";
+        el.style.opacity = "0";
+        el.style.transform = "translate3d(0, -140px, 0) scale(0.5)";
+      });
+      void tileGrid.offsetWidth;
+      tiles.forEach(({ el, r, c }) => {
+        const delay = (r + c) * 42;
+        el.style.transition = `transform 0.9s cubic-bezier(0.34, 1.56, 0.64, 1) ${delay}ms, opacity 0.55s ease ${delay}ms`;
+        el.style.opacity = "1";
+        el.style.transform = "translate3d(0, 0, 0) scale(1)";
+      });
+      setTimeout(() => { assembled = true; statusLabel.textContent = "Hover to repel"; }, 2200);
+    }
+
+    tileGrid.addEventListener("mousemove", (e) => {
+      if (!assembled || flipCard.classList.contains("flipped")) return;
+      const rect = tileGrid.getBoundingClientRect();
+      const mx = e.clientX - rect.left;
+      const my = e.clientY - rect.top;
+      tiles.forEach(({ el, cx, cy }) => {
+        const dx = cx - mx, dy = cy - my;
+        const dist = Math.hypot(dx, dy);
+        if (dist < 62 && dist > 0.1) {
+          const push = ((62 - dist) / 62) * 24;
+          el.style.transition = "transform 0.12s ease-out";
+          el.style.transform = `translate3d(${(dx / dist) * push}px, ${(dy / dist) * push}px, 0) scale(0.92)`;
+        } else {
+          el.style.transition = "transform 0.45s cubic-bezier(0.22, 1, 0.36, 1)";
+          el.style.transform = "translate3d(0, 0, 0) scale(1)";
+        }
+      });
+    });
+
+    tileGrid.addEventListener("mouseleave", () => {
+      if (!assembled) return;
+      tiles.forEach(({ el }) => {
+        el.style.transition = "transform 0.5s cubic-bezier(0.22, 1, 0.36, 1)";
+        el.style.transform = "translate3d(0, 0, 0) scale(1)";
+      });
+    });
+
+    document.getElementById("replayBtn").addEventListener("click", (e) => { e.stopPropagation(); assembleBurst(); playTone(420, 0.08); });
+    document.getElementById("vortexBtn").addEventListener("click", (e) => { e.stopPropagation(); assembleVortex(); playTone(520, 0.08); });
+    document.getElementById("waveBtn").addEventListener("click", (e) => { e.stopPropagation(); assembleWave(); playTone(620, 0.08); });
+    window.addEventListener("load", assembleBurst);
+
+    const canvas = document.getElementById("motion-canvas");
+    const ctx = canvas.getContext("2d");
+    let width = 0, height = 0;
+    const bgModes = ["nodes", "matrix", "stars"];
+    let bgModeIdx = 0;
+
+    function setBgMode(mode) {
+      const idx = bgModes.indexOf(mode);
+      if (idx === -1) return;
+      bgModeIdx = idx;
+      const label = mode === "nodes" ? "Nodes" : mode === "matrix" ? "Matrix" : "Stars";
+      bgModeBtn.textContent = `BG: ${label}`;
+      if (mode === "matrix") initMatrix();
+      showToast(`Background: ${label}`);
+      playTone(500, 0.06);
+    }
+
+    bgModeBtn.addEventListener("click", () => {
+      setBgMode(bgModes[(bgModeIdx + 1) % bgModes.length]);
+    });
+
+    let matrixCols = [];
+    function initMatrix() {
+      const count = Math.floor(width / 16);
+      matrixCols = Array.from({ length: count }, () => Math.random() * -40);
+    }
+
+    function resize() {
+      width = canvas.width = window.innerWidth;
+      height = canvas.height = window.innerHeight;
+      initMatrix();
+    }
+    resize();
+    window.addEventListener("resize", resize);
+
+    const mouse = { x: width / 2, y: height / 2, active: false };
+    window.addEventListener("mousemove", (e) => { mouse.x = e.clientX; mouse.y = e.clientY; mouse.active = true; });
+    window.addEventListener("mouseleave", () => { mouse.active = false; });
+
+    const nodes = Array.from({ length: 1000 }, () => ({
+      x: Math.random() * window.innerWidth,
+      y: Math.random() * window.innerHeight,
+      vx: (Math.random() - 0.5) * 0.9,
+      vy: (Math.random() - 0.5) * 0.9,
+      r: Math.random() * 1.4 + 0.4,
+      p: Math.random() * Math.PI * 2
+    }));
+
+    const stars = Array.from({ length: 320 }, () => ({
+      x: (Math.random() - 0.5) * 1600,
+      y: (Math.random() - 0.5) * 1000,
+      z: Math.random() * 1200 + 1
+    }));
+
+    function getAccent() { return getComputedStyle(root).getPropertyValue("--accent").trim() || "#2563eb"; }
+
+    function animate() {
+      const mode = bgModes[bgModeIdx];
+      const accent = getAccent();
+
+      if (mode === "nodes") {
+        ctx.clearRect(0, 0, width, height);
+        ctx.fillStyle = accent;
+        for (let i = 0; i < nodes.length; i++) {
+          const n = nodes[i];
+          n.x += n.vx;
+          n.y += n.vy;
+          n.p += 0.05;
+          if (n.x < 0 || n.x > width) n.vx *= -1;
+          if (n.y < 0 || n.y > height) n.vy *= -1;
+          if (mouse.active) {
+            const dx = mouse.x - n.x, dy = mouse.y - n.y;
+            const d = dx * dx + dy * dy;
+            if (d < 16900 && d > 1) {
+              const dist = Math.sqrt(d);
+              n.x -= (dx / dist) * 0.8;
+              n.y -= (dy / dist) * 0.8;
+            }
+          }
+          const sz = Math.max(0.4, n.r + Math.sin(n.p) * 0.4);
+          ctx.globalAlpha = 0.25 + (Math.sin(n.p) * 0.2 + 0.2);
+          ctx.fillRect(n.x, n.y, sz * 1.6, sz * 1.6);
+        }
+        ctx.globalAlpha = 1;
+      } else if (mode === "matrix") {
+        ctx.fillStyle = root.getAttribute("data-mode") === "dark" ? "rgba(5, 7, 13, 0.14)" : "rgba(241, 245, 251, 0.2)";
+        ctx.fillRect(0, 0, width, height);
+        ctx.fillStyle = accent;
+        ctx.font = "14px JetBrains Mono, monospace";
+        const glyphs = "01ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+        for (let i = 0; i < matrixCols.length; i++) {
+          const ch = glyphs[Math.floor(Math.random() * glyphs.length)];
+          ctx.fillText(ch, i * 16, matrixCols[i] * 16);
+          if (matrixCols[i] * 16 > height && Math.random() > 0.975) matrixCols[i] = 0;
+          matrixCols[i] += 0.7;
+        }
+      } else {
+        ctx.clearRect(0, 0, width, height);
+        const cx = width / 2, cy = height / 2;
+        ctx.fillStyle = accent;
+        for (let i = 0; i < stars.length; i++) {
+          const s = stars[i];
+          s.z -= 7;
+          if (s.z <= 1) {
+            s.x = (Math.random() - 0.5) * 1600;
+            s.y = (Math.random() - 0.5) * 1000;
+            s.z = 1200;
+          }
+          const k = 320 / s.z;
+          const sx = s.x * k + cx;
+          const sy = s.y * k + cy;
+          const size = Math.max(0.6, (1 - s.z / 1200) * 3.2);
+          ctx.globalAlpha = 1 - s.z / 1200;
+          ctx.beginPath();
+          ctx.arc(sx, sy, size, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        ctx.globalAlpha = 1;
+      }
+
+      requestAnimationFrame(animate);
+    }
+    animate();
+
+    const termBody = document.getElementById("termBody");
+    const termInput = document.getElementById("termInput");
+    const cliData = {
+      help: "Commands: whoami, skills, projects, education, hobbies, contact, clear",
+      whoami: "Mansi Sahu — B.Tech student focused on software development, web architecture, and interactive UI.",
+      skills: "HTML5 (90%) | CSS3 Animations (84%) | JavaScript & DOM (78%) | Problem Solving (82%)",
+      projects: "1. Tech Matrix Portfolio\n2. Smart Task Organizer\n3. Interactive Study Hub",
+      education: "1. B.Tech (Undergraduate)\n2. Class XII — Science & Mathematics\n3. Class X — General Academic Foundation",
+      hobbies: "Web design, problem-solving, reading, creative writing, and UI/UX exploration.",
+      contact: "GitHub: github.com/your-username | LinkedIn: linkedin.com/in/your-username | Email: mansi.sahu@example.com"
+    };
+
+    function typeLine(text) {
+      const line = document.createElement("div");
+      line.className = "term-line";
+      termBody.appendChild(line);
+      let idx = 0;
+      const iv = setInterval(() => {
+        line.textContent += text[idx++];
+        termBody.scrollTop = termBody.scrollHeight;
+        if (idx >= text.length) clearInterval(iv);
+      }, 14);
+    }
+
+    termInput.addEventListener("keydown", (e) => {
+      if (e.key !== "Enter") return;
+      const cmd = termInput.value.trim().toLowerCase();
+      termInput.value = "";
+      if (!cmd) return;
+      const promptLine = document.createElement("div");
+      promptLine.className = "term-line";
+      promptLine.innerHTML = `<span class="term-prompt">$</span> ${cmd}`;
+      termBody.appendChild(promptLine);
+      playTone(680, 0.04);
+      if (cmd === "clear") { termBody.innerHTML = ""; return; }
+      typeLine(cliData[cmd] || `Command not found: ${cmd}. Type "help" for options.`);
+      termBody.scrollTop = termBody.scrollHeight;
+    });
+
+    document.addEventListener("click", (e) => {
+      const ripple = document.createElement("span");
+      ripple.className = "click-ripple";
+      ripple.style.left = `${e.clientX}px`;
+      ripple.style.top = `${e.clientY}px`;
+      document.body.appendChild(ripple);
+      setTimeout(() => ripple.remove(), 650);
+    });
+
+    const projModal = document.getElementById("projModal");
+    document.querySelectorAll(".proj-detail-btn").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        document.getElementById("projModalTitle").textContent = btn.dataset.title;
+        document.getElementById("projModalTags").textContent = btn.dataset.tags;
+        document.getElementById("projModalDesc").textContent = btn.dataset.desc;
+        projModal.classList.add("open");
+        playTone(640, 0.07, "triangle");
+      });
+    });
+    document.getElementById("closeProjModal").addEventListener("click", () => projModal.classList.remove("open"));
+    projModal.addEventListener("click", (e) => { if (e.target === projModal) projModal.classList.remove("open"); });
+
+    document.getElementById("copyEmailBtn").addEventListener("click", () => {
+      navigator.clipboard?.writeText("mansi.sahu@example.com");
+      showToast("Email copied to clipboard!");
+      playTone(720, 0.06);
+    });
+
+    document.getElementById("msgForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      e.target.reset();
+      showToast("Message sent successfully!");
+      playTone(760, 0.09, "triangle");
+    });
+
+    const cmdModal = document.getElementById("cmdModal");
+    const cmdInput = document.getElementById("cmdInput");
+    function toggleCmd(open) {
+      cmdModal.classList.toggle("open", open);
+      if (open) { cmdInput.value = ""; cmdInput.focus(); playTone(560, 0.05); }
+    }
+    document.getElementById("cmdBtn").addEventListener("click", () => toggleCmd(true));
+
+    document.addEventListener("keydown", (e) => {
+      if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === "k") { e.preventDefault(); toggleCmd(true); return; }
+      if (e.key === "Escape") { toggleCmd(false); projModal.classList.remove("open"); return; }
+
+      const typing = ["INPUT", "TEXTAREA"].includes(document.activeElement?.tagName);
+      if (typing || !navEnabled) return;
+
+      if (e.key === "ArrowRight") {
+        showPage(pageIds[(currentPageIdx + 1) % pageIds.length]);
+      } else if (e.key === "ArrowLeft") {
+        showPage(pageIds[(currentPageIdx - 1 + pageIds.length) % pageIds.length]);
+      } else if (e.key >= "1" && e.key <= String(pageIds.length)) {
+        showPage(pageIds[parseInt(e.key, 10) - 1]);
+      }
+    });
+
+    cmdModal.addEventListener("click", (e) => { if (e.target === cmdModal) toggleCmd(false); });
+    cmdInput.addEventListener("keydown", (e) => {
+      if (e.key !== "Enter") return;
+      const v = cmdInput.value.trim().toLowerCase();
+      if (v === "home") showPage("homePage");
+      else if (v === "about") showPage("aboutPage");
+      else if (v === "skills") showPage("skillsPage");
+      else if (v === "projects") showPage("projectsPage");
+      else if (v === "edu" || v === "education") showPage("eduPage");
+      else if (v === "terminal") showPage("termPage");
+      else if (v === "connect") showPage("connectPage");
+      else if (v === "nav") setNavState(!navEnabled);
+      else if (v === "sound") toggleSound();
+      else if (themes.includes(v)) { applyTheme(v); showToast(`Theme: ${v}`); }
+      else if (v === "light" || v === "dark") { applyMode(v); showToast(`Mode: ${v}`); }
+      else if (v === "cycle") toggleCycle();
+      else if (bgModes.includes(v)) setBgMode(v);
+      else if (v === "wave") assembleWave();
+      else if (v === "vortex") assembleVortex();
+      else if (v === "burst") assembleBurst();
+      else if (v === "flip") flipCard.classList.toggle("flipped");
+      else showToast("Unknown command");
+      toggleCmd(false);
+    });
+  </script>
+</body>
+</html>

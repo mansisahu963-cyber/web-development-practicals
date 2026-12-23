@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en" data-mode="dark" data-theme="gold">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mansi Sahu — Software &amp; Web Portfolio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="preloader" id="preloader" aria-hidden="true">
+    <div class="preloader-inner">
+      <div class="preloader-title">Mansi Sahu — 2026</div>
+      <div class="preloader-rail"><div class="preloader-bar" id="preloaderBar"></div></div>
+    </div>
+  </div>
+
+  <div class="progress-rail"><div class="progress-fill" id="progressFill"></div></div>
+  <canvas id="kineticCanvas" aria-hidden="true"></canvas>
+  <div class="cursor-ring" id="cursorRing" aria-hidden="true"></div>
+  <div class="cursor-dot" id="cursorDot" aria-hidden="true"></div>
+
+  <div class="work-preview" id="workPreview" aria-hidden="true">
+    <div class="wp-head">
+      <span id="wpNum">01</span>
+      <span id="wpStack">HTML · CSS · JS</span>
+    </div>
+    <div class="wp-title" id="wpTitle">Project</div>
+    <p class="wp-desc" id="wpDesc"></p>
+  </div>
+
+  <div class="spy-indicator" id="spyIndicator" aria-hidden="true">00 / 05 — HOME</div>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a href="#home" class="wordmark">Mansi Sahu</a>
+
+      <nav class="nav" aria-label="Primary">
+        <a href="#about" data-nav="about">About</a>
+        <a href="#education" data-nav="education">Education</a>
+        <a href="#skills" data-nav="skills">Capabilities</a>
+        <a href="#projects" data-nav="projects">Work</a>
+        <a href="#contact" data-nav="contact">Contact</a>
+      </nav>
+
+      <div class="tools">
+        <span class="clock" id="liveClock"></span>
+        <div class="swatches" aria-label="Accent color">
+          <button type="button" class="swatch active" data-theme="gold" title="Gold"></button>
+          <button type="button" class="swatch" data-theme="blue" title="Blue"></button>
+          <button type="button" class="swatch" data-theme="red" title="Red"></button>
+          <button type="button" class="swatch" data-theme="green" title="Green"></button>
+        </div>
+        <button type="button" id="cmdBtn" class="mode-btn" title="Command Palette (Ctrl+K)">⌘K</button>
+        <button type="button" id="modeToggle" class="mode-btn">Light</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section id="home" class="hero container" data-spy="00 / 05 — HOME">
+      <div class="hero-meta reveal in">
+        <span class="index">00 / Portfolio — 2026</span>
+        <span class="status"><span class="dot"></span> Open to internships &amp; collaborations</span>
+      </div>
+
+      <div class="hero-grid">
+        <div class="hero-copy">
+          <p id="greetMsg" class="greet-msg reveal in" style="--delay: 80ms; margin-top: 0; margin-bottom: 12px;" aria-live="polite"></p>
+          <h1 class="split-heading" id="heroHeading">
+            Designing &amp; building <em>structured</em> software for the web.
+          </h1>
+          <p class="lead reveal in" style="--delay: 260ms;">
+            Mansi Sahu is an undergraduate engineering student focused on front-end architecture, clean interface systems, and practical problem-solving.
+          </p>
+          <div class="hero-actions reveal in" style="--delay: 360ms;">
+            <a href="#projects" class="btn btn-primary magnetic">Selected Work</a>
+          </div>
+        </div>
+
+        <figure class="portrait-wrap reveal in" style="--delay: 180ms;" id="portraitWrap" role="button" tabindex="0" aria-pressed="false" aria-label="Toggle portrait between black and white and color">
+          <div class="portrait-frame">
+            <img src="photo.jpg" alt="Portrait of Mansi Sahu" id="portraitImg" />
+            <span class="portrait-badge" id="portraitBadge">B&amp;W — Click for Color</span>
+          </div>
+          <figcaption class="portrait-cap">
+            <span>FIG. 01 — Mansi Sahu</span>
+            <span id="portraitState">B&amp;W</span>
+          </figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <div class="marquee-wrap" aria-hidden="true">
+      <div class="marquee-track">
+        <span>HTML5 Semantics</span><span class="sep">/</span>
+        <span>CSS Grid &amp; Flexbox</span><span class="sep">/</span>
+        <span>Vanilla JavaScript</span><span class="sep">/</span>
+        <span>Responsive Systems</span><span class="sep">/</span>
+        <span>Interface Craft</span><span class="sep">/</span>
+        <span>Clean Architecture</span><span class="sep">/</span>
+        <span>HTML5 Semantics</span><span class="sep">/</span>
+        <span>CSS Grid &amp; Flexbox</span><span class="sep">/</span>
+        <span>Vanilla JavaScript</span><span class="sep">/</span>
+        <span>Responsive Systems</span><span class="sep">/</span>
+        <span>Interface Craft</span><span class="sep">/</span>
+        <span>Clean Architecture</span><span class="sep">/</span>
+      </div>
+    </div>
+
+    <section id="about" class="section container" data-spy="01 / 05 — ABOUT">
+      <div class="section-grid">
+        <div class="section-label reveal">
+          <span class="index">01</span>
+          <h2>About</h2>
+        </div>
+        <div class="section-body reveal">
+          <p class="editorial">
+            I approach web development like engineering—prioritizing readable structure, predictable layout systems, and interfaces that stay out of the user's way.
+          </p>
+          <p class="muted">
+            Currently pursuing a Bachelor of Technology degree, I spend most of my time sharpening fundamentals in HTML semantics, modern CSS layout engines, JavaScript DOM architecture, and responsive design patterns.
+          </p>
+          <div class="facts">
+            <div class="fact reveal" style="--delay: 60ms;"><span>Location</span><strong>India</strong></div>
+            <div class="fact reveal" style="--delay: 140ms;"><span>Degree</span><strong>B.Tech (Undergraduate)</strong></div>
+            <div class="fact reveal" style="--delay: 220ms;"><span>Focus</span><strong>Front-End &amp; Web Engineering</strong></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="education" class="section container" data-spy="02 / 05 — EDUCATION">
+      <div class="section-grid">
+        <div class="section-label reveal">
+          <span class="index">02</span>
+          <h2>Education</h2>
+        </div>
+        <div class="section-body">
+          <div class="rows">
+            <div class="row reveal" style="--delay: 0ms;">
+              <div class="row-year">Pursuing</div>
+              <div class="row-main">
+                <h3>Bachelor of Technology (B.Tech)</h3>
+                <p>Undergraduate degree focused on programming, web development, and core computing fundamentals.</p>
+              </div>
+            </div>
+            <div class="row reveal" style="--delay: 90ms;">
+              <div class="row-year">Completed</div>
+              <div class="row-main">
+                <h3>Higher Secondary (Class XII)</h3>
+                <p>Science and Mathematics stream with emphasis on analytical problem-solving.</p>
+              </div>
+            </div>
+            <div class="row reveal" style="--delay: 180ms;">
+              <div class="row-year">Completed</div>
+              <div class="row-main">
+                <h3>Secondary Education (Class X)</h3>
+                <p>Foundational academic coursework across mathematics, science, and computing.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="skills" class="section container" data-spy="03 / 05 — CAPABILITIES">
+      <div class="section-grid">
+        <div class="section-label reveal">
+          <span class="index">03</span>
+          <h2>Capabilities</h2>
+        </div>
+        <div class="section-body">
+          <div class="cap-grid">
+            <div class="cap-col reveal" style="--delay: 0ms;">
+              <h3>Markup &amp; Layout</h3>
+              <ul>
+                <li>Semantic HTML5 architecture</li>
+                <li>CSS Grid &amp; Flexbox systems</li>
+                <li>Responsive typography &amp; spacing</li>
+                <li>Accessible form &amp; nav patterns</li>
+              </ul>
+            </div>
+            <div class="cap-col reveal" style="--delay: 100ms;">
+              <h3>Interactivity &amp; Code</h3>
+              <ul>
+                <li>Vanilla JavaScript (ES6+)</li>
+                <li>DOM state &amp; event handling</li>
+                <li>LocalStorage persistence</li>
+                <li>Clean, modular file structure</li>
+              </ul>
+            </div>
+            <div class="cap-col reveal" style="--delay: 200ms;">
+              <h3>Tools &amp; Craft</h3>
+              <ul>
+                <li>VS Code &amp; Live Server workflow</li>
+                <li>Git &amp; GitHub repositories</li>
+                <li>Design-to-code precision</li>
+                <li>Debugging &amp; cross-device QA</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="projects" class="section container" data-spy="04 / 05 — WORK">
+      <div class="section-grid">
+        <div class="section-label reveal">
+          <span class="index">04</span>
+          <h2>Selected Work</h2>
+        </div>
+        <div class="section-body">
+          <div class="work-list">
+            <button type="button" class="work-row reveal" style="--delay: 0ms;" data-project="intro">
+              <span class="work-num">01</span>
+              <span class="work-title">Personal Introduction Page</span>
+              <span class="work-stack">HTML · CSS · JS</span>
+              <span class="work-arrow">↗</span>
+            </button>
+            <button type="button" class="work-row reveal" style="--delay: 90ms;" data-project="college">
+              <span class="work-num">02</span>
+              <span class="work-title">RCET College Webpage</span>
+              <span class="work-stack">HTML · CSS</span>
+              <span class="work-arrow">↗</span>
+            </button>
+            <button type="button" class="work-row reveal" style="--delay: 180ms;" data-project="calc">
+              <span class="work-num">03</span>
+              <span class="work-title">Arithmetic Web Calculator</span>
+              <span class="work-stack">HTML · CSS · JS</span>
+              <span class="work-arrow">↗</span>
+            </button>
+          </div>
+          <p class="hint reveal" style="--delay: 240ms;">Hover to preview · Click any row to open its case study.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" class="section container" data-spy="05 / 05 — CONTACT">
+      <div class="section-grid">
+        <div class="section-label reveal">
+          <span class="index">05</span>
+          <h2>Contact</h2>
+        </div>
+        <div class="section-body contact-grid reveal">
+          <div>
+            <p class="editorial">
+              Available for web projects, academic collaborations, and front-end feedback.
+            </p>
+            <div class="links">
+              <a href="https://github.com/mansisahu963-cyber" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+              <a href="https://www.linkedin.com/in/your-username" target="_blank" rel="noopener noreferrer">LinkedIn ↗</a>
+              <button type="button" id="copyEmailBtn" class="link-btn">Copy Email</button>
+            </div>
+          </div>
+
+          <form id="contactForm" class="form">
+            <label>
+              <span>Name</span>
+              <input type="text" id="nameInput" required placeholder="Your name" />
+            </label>
+            <label>
+              <span>Email</span>
+              <input type="email" id="emailInput" required placeholder="you@example.com" />
+            </label>
+            <label>
+              <span>Message</span>
+              <textarea id="msgInput" rows="3" required placeholder="Brief project or message details"></textarea>
+            </label>
+            <button type="submit" class="btn btn-primary magnetic">Send Message</button>
+            <p id="formStatus" class="form-status" aria-live="polite"></p>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer container reveal">
+    <span>&copy; 2026 Mansi Sahu</span>
+    <span>HTML · CSS · Vanilla JavaScript · Press Ctrl+K for Commands</span>
+  </footer>
+
+  <button type="button" id="topBtn" class="top-btn magnetic" aria-label="Back to top">↑</button>
+
+  <div class="cmd-modal" id="cmdModal" aria-hidden="true">
+    <div class="cmd-backdrop" id="cmdBackdrop"></div>
+    <div class="cmd-panel" role="dialog" aria-modal="true" aria-label="Command palette">
+      <div class="cmd-input-wrap">
+        <span class="index">&gt;_</span>
+        <input type="text" id="cmdInput" placeholder="Jump, theme, mode, color, warp..." autocomplete="off" />
+        <span class="cmd-esc">ESC</span>
+      </div>
+      <div class="cmd-list" id="cmdList"></div>
+    </div>
+  </div>
+
+  <aside class="drawer" id="drawer" aria-hidden="true">
+    <div class="drawer-backdrop" id="drawerBackdrop"></div>
+    <div class="drawer-panel" role="dialog" aria-modal="true" aria-labelledby="drawerTitle">
+      <div class="drawer-head">
+        <span class="index" id="drawerNum">01</span>
+        <button type="button" id="drawerClose" class="mode-btn">Close</button>
+      </div>
+      <h3 id="drawerTitle" class="drawer-title"></h3>
+      <p id="drawerStack" class="drawer-stack"></p>
+      <p id="drawerDesc" class="drawer-desc"></p>
+      <ul id="drawerPoints" class="drawer-points"></ul>
+      <div class="drawer-meta">
+        <div><span>Role</span><strong>Design &amp; Implementation</strong></div>
+        <div><span>Deliverable</span><strong id="drawerDeliv"></strong></div>
+      </div>
+    </div>
+  </aside>
+
+  <script src="script.js"></script>
+</body>
+</html>

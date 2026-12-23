@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="gold">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Simple Calculator | Task 4</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <main class="container">
+    <header class="header">
+      <div>
+        <h1>Simple Calculator</h1>
+        <p class="subtitle">Task 4 • HTML, CSS &amp; JavaScript</p>
+      </div>
+      <div class="theme-switcher" aria-label="Theme switcher">
+        <button class="theme-btn red" data-theme="red" title="Black & Red"></button>
+        <button class="theme-btn gold active" data-theme="gold" title="Black & Gold"></button>
+        <button class="theme-btn green" data-theme="green" title="Black & Green"></button>
+        <button class="theme-btn blue" data-theme="blue" title="Black & Dark Blue"></button>
+      </div>
+    </header>
+
+    <section class="inputs">
+      <div class="input-group">
+        <label for="num1">First Number</label>
+        <input type="number" id="num1" placeholder="Enter first number" step="any" />
+      </div>
+
+      <div class="input-group">
+        <label for="num2">Second Number</label>
+        <input type="number" id="num2" placeholder="Enter second number" step="any" />
+      </div>
+    </section>
+
+    <section class="buttons">
+      <button class="op-btn" onclick="calculate('add')">+ Add</button>
+      <button class="op-btn" onclick="calculate('subtract')">− Subtract</button>
+      <button class="op-btn" onclick="calculate('multiply')">× Multiply</button>
+      <button class="op-btn" onclick="calculate('divide')">÷ Divide</button>
+    </section>
+
+    <div class="utility-row">
+      <button class="clear-btn" onclick="clearAll()">Clear Inputs</button>
+    </div>
+
+    <section class="result-box" aria-live="polite">
+      <span class="result-label">Result</span>
+      <div id="result" class="result-value">—</div>
+      <div id="error" class="error-msg"></div>
+    </section>
+
+    <section class="history-section">
+      <div class="history-header">
+        <h2>Recent Calculations</h2>
+        <button class="clear-history-btn" onclick="clearHistory()">Clear</button>
+      </div>
+      <ul id="history-list" class="history-list">
+        <li class="empty-history">No calculations yet.</li>
+      </ul>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,505 @@
+<!DOCTYPE html>
+<html lang="en" data-mode="dark" data-theme="blue">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Rungta College of Engineering &amp; Technology | Bhilai</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;1,500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <canvas id="motion-canvas" aria-hidden="true"></canvas>
+
+  <header class="site-header">
+    <div class="header-top">
+      <div class="brand">
+        <h1>Rungta College of Engineering &amp; Technology</h1>
+        <p class="location">Kohka–Kurud Road, Bhilai, Chhattisgarh</p>
+      </div>
+
+      <div class="controls">
+        <div class="theme-switcher" aria-label="Color theme switcher">
+          <button type="button" class="theme-btn red" data-theme="red" title="Red Theme"></button>
+          <button type="button" class="theme-btn gold" data-theme="gold" title="Gold Theme"></button>
+          <button type="button" class="theme-btn green" data-theme="green" title="Green Theme"></button>
+          <button type="button" class="theme-btn blue active" data-theme="blue" title="Dark Blue Theme"></button>
+        </div>
+        <button type="button" id="modeToggle" class="mode-btn">Light Mode</button>
+      </div>
+    </div>
+
+    <nav class="navbar" aria-label="Main navigation">
+      <ul class="nav-list">
+        <li><a href="#home">Home</a></li>
+
+        <li class="has-dropdown">
+          <a href="#about">About ▾</a>
+          <ul class="dropdown">
+            <li><a href="#about-history">History</a></li>
+            <li><a href="#about-vision">Vision &amp; Mission</a></li>
+            <li><a href="#about-accreditation">Accreditation</a></li>
+          </ul>
+        </li>
+
+        <li class="has-dropdown">
+          <a href="#courses">Academics ▾</a>
+          <ul class="dropdown">
+            <li><a href="#academics-departments">Departments</a></li>
+            <li><a href="#courses">Courses</a></li>
+            <li><a href="#academics-syllabus">Syllabus</a></li>
+            <li><a href="#academics-calendar">Academic Calendar</a></li>
+          </ul>
+        </li>
+
+        <li class="has-dropdown">
+          <a href="#admissions">Admissions ▾</a>
+          <ul class="dropdown">
+            <li><a href="#admissions-eligibility">Eligibility</a></li>
+            <li><a href="#admissions-fees">Fee Structure</a></li>
+            <li><a href="#admissions-scholarships">Scholarships</a></li>
+            <li><a href="#admissions-apply">Apply Now</a></li>
+          </ul>
+        </li>
+
+        <li class="has-dropdown">
+          <a href="#campus">Campus Life ▾</a>
+          <ul class="dropdown">
+            <li><a href="#campus-library">Library</a></li>
+            <li><a href="#campus-hostels">Hostels</a></li>
+            <li><a href="#campus-labs">Labs</a></li>
+            <li><a href="#campus-sports">Sports</a></li>
+            <li><a href="#campus-clubs">Student Clubs</a></li>
+          </ul>
+        </li>
+
+        <li class="has-dropdown">
+          <a href="#placements">Placements ▾</a>
+          <ul class="dropdown">
+            <li><a href="#placements-recruiters">Recruiters</a></li>
+            <li><a href="#placements-record">Placement Record</a></li>
+            <li><a href="#placements-training">Training Cell</a></li>
+          </ul>
+        </li>
+
+        <li class="has-dropdown">
+          <a href="#research">Research ▾</a>
+          <ul class="dropdown">
+            <li><a href="#research-publications">Publications</a></li>
+            <li><a href="#research-incubation">Incubation</a></li>
+            <li><a href="#research-projects">Projects</a></li>
+          </ul>
+        </li>
+
+        <li><a href="#events">Events &amp; Notices</a></li>
+        <li><a href="#gallery">Gallery</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main>
+    <section id="home" class="hero">
+      <div class="hero-content">
+        <span class="eyebrow">Welcome to RCET</span>
+        <h2>Where Inquiry Shapes Character &amp; Craft</h2>
+        <blockquote class="welcome-quote">
+          “To step within these walls is to accept a quiet wager: that the mind, left unexamined, merely inherits the world, whereas the mind disciplined by inquiry learns to remake it. At Rungta College of Engineering and Technology, we do not gather merely to store facts, for memory is a servant, not a sovereign. We gather to sharpen reason, to test conviction against evidence, and to turn curiosity into craft—so that every scholar who departs may leave not merely employed, but enlightened.”
+        </blockquote>
+      </div>
+    </section>
+
+    <section id="courses" class="page-section">
+      <h2 class="section-title">Featured Programs</h2>
+      <p class="section-subtitle">Three foundational courses built for modern engineering and computing careers.</p>
+
+      <div class="cards-grid three-col">
+        <article class="info-card course-box">
+          <span class="card-tag">4 Years • Undergraduate</span>
+          <h3>B.Tech – Computer Science &amp; Engineering</h3>
+          <p>Core foundations in algorithms, operating systems, software engineering, and artificial intelligence.</p>
+          <a href="#admissions-apply" class="card-link">Apply Now →</a>
+        </article>
+
+        <article class="info-card course-box">
+          <span class="card-tag">4 Years • Undergraduate</span>
+          <h3>B.Tech – Information Technology</h3>
+          <p>Focused study of web systems, cloud infrastructure, networking, databases, and enterprise security.</p>
+          <a href="#admissions-apply" class="card-link">Apply Now →</a>
+        </article>
+
+        <article class="info-card course-box">
+          <span class="card-tag">3 Years • Undergraduate</span>
+          <h3>BCA (Bachelor of Computer Applications)</h3>
+          <p>Practical training in programming, database management, cyber security, and application development.</p>
+          <a href="#admissions-apply" class="card-link">Apply Now →</a>
+        </article>
+      </div>
+    </section>
+
+    <section id="about" class="page-section">
+      <h2 class="section-title">About RCET</h2>
+      <p class="section-subtitle">Academic tradition, clear purpose, and recognized quality standards.</p>
+      <div class="cards-grid three-col">
+        <article id="about-history" class="info-card">
+          <span class="card-tag">Legacy</span>
+          <h3>History</h3>
+          <p>Established on Kohka–Kurud Road in Bhilai, Rungta College of Engineering and Technology has grown into a major technical education hub serving students across Chhattisgarh and India.</p>
+        </article>
+        <article id="about-vision" class="info-card">
+          <span class="card-tag">Direction</span>
+          <h3>Vision &amp; Mission</h3>
+          <p>To cultivate skilled engineers and ethical leaders through hands-on learning, industry collaboration, and curiosity-driven research.</p>
+        </article>
+        <article id="about-accreditation" class="info-card">
+          <span class="card-tag">Quality</span>
+          <h3>Accreditation</h3>
+          <p>Programs are structured around national academic benchmarks with continuous curriculum review, lab modernization, and outcome-based education.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="academics" class="page-section">
+      <h2 class="section-title">Academics</h2>
+      <p class="section-subtitle">Departments, structured Syllabus and semester planning.</p>
+      <div class="cards-grid three-col">
+        <article id="academics-departments" class="info-card">
+          <span class="card-tag">Schools</span>
+          <h3>Departments</h3>
+          <p>Computer Science, Information Technology, Electronics &amp; Telecommunication, Mechanical, Civil, Electrical, and Computer Applications.</p>
+        </article>
+        <article id="academics-syllabus" class="info-card">
+          <span class="card-tag">Curriculum</span>
+          <h3>Syllabus</h3>
+          <p>Updated semester-wise syllabi balancing core engineering theory, modern programming stacks, databases, cyber security, and mini-projects.</p>
+        </article>
+        <article id="academics-calendar" class="info-card">
+          <span class="card-tag">Schedule</span>
+          <h3>Academic Calendar</h3>
+          <p>Clear schedules for odd/even semester commencement, internal assessments, practical vivas, tech fests, and university examinations.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="admissions" class="page-section">
+      <h2 class="section-title">Admissions</h2>
+      <p class="section-subtitle">Everything you need to start your journey at RCET.</p>
+      <div class="cards-grid two-col">
+        <article id="admissions-eligibility" class="info-card">
+          <span class="card-tag">Criteria</span>
+          <h3>Eligibility</h3>
+          <p>10+2 with Physics, Chemistry, and Mathematics for B.Tech programs; 10+2 in any recognized stream with required qualifying marks for BCA.</p>
+        </article>
+        <article id="admissions-fees" class="info-card">
+          <span class="card-tag">Tuition</span>
+          <h3>Fee Structure</h3>
+          <p>Transparent semester-wise tuition, lab, and library fees with optional hostel and transport packages tailored to student needs.</p>
+        </article>
+        <article id="admissions-scholarships" class="info-card">
+          <span class="card-tag">Financial Aid</span>
+          <h3>Scholarships</h3>
+          <p>Merit-based awards, state/national scholarship guidance, and fee waivers for top-performing and deserving students.</p>
+        </article>
+        <article id="admissions-apply" class="info-card">
+          <span class="card-tag">Enroll</span>
+          <h3>Apply Now</h3>
+          <p>Submit your online application or visit the Kohka–Kurud Road admissions cell with academic transcripts and ID documents for counseling.</p>
+          <a href="#contact" class="card-link">Contact Admissions →</a>
+        </article>
+      </div>
+    </section>
+
+    <section id="campus" class="page-section">
+      <h2 class="section-title">Campus Life</h2>
+      <p class="section-subtitle">Facilities built for study, collaboration, and growth beyond the classroom.</p>
+      <div class="cards-grid three-col">
+        <article id="campus-library" class="info-card">
+          <span class="card-tag">Knowledge Hub</span>
+          <h3>Library</h3>
+          <p>A central library stocked with textbooks, reference volumes, research journals, and high-speed digital learning terminals.</p>
+        </article>
+        <article id="campus-hostels" class="info-card">
+          <span class="card-tag">Residence</span>
+          <h3>Hostels</h3>
+          <p>Separate on-campus hostels for boys and girls featuring Wi-Fi, hygienic dining halls, study lounges, and 24/7 security.</p>
+        </article>
+        <article id="campus-labs" class="info-card">
+          <span class="card-tag">Hands-On</span>
+          <h3>Labs</h3>
+          <p>Dedicated computing centers, hardware &amp; IoT workshops, networking labs, and core engineering testing facilities.</p>
+        </article>
+        <article id="campus-sports" class="info-card">
+          <span class="card-tag">Athletics</span>
+          <h3>Sports</h3>
+          <p>Outdoor grounds and indoor courts supporting cricket, football, basketball, badminton, table tennis, and annual tournaments.</p>
+        </article>
+        <article id="campus-clubs" class="info-card">
+          <span class="card-tag">Community</span>
+          <h3>Student Clubs</h3>
+          <p>Active coding societies, robotics teams, cultural clubs, debate circles, and photography collectives led by students.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="placements" class="page-section">
+      <h2 class="section-title">Placements</h2>
+      <p class="section-subtitle">Bridging campus talent with leading technology and engineering employers.</p>
+      <div class="cards-grid three-col">
+        <article id="placements-recruiters" class="info-card">
+          <span class="card-tag">Partners</span>
+          <h3>Recruiters</h3>
+          <p>Campus drives attract leading IT services firms, product engineering companies, consultancies, and core industrial employers.</p>
+        </article>
+        <article id="placements-record" class="info-card">
+          <span class="card-tag">Outcomes</span>
+          <h3>Placement Record</h3>
+          <p>Consistent placement support across CSE, IT, BCA, and core branches with both on-campus and pooled recruitment drives.</p>
+        </article>
+        <article id="placements-training" class="info-card">
+          <span class="card-tag">Career Prep</span>
+          <h3>Training Cell</h3>
+          <p>Aptitude workshops, DSA bootcamps, mock technical interviews, resume reviews, and soft-skills sessions every semester.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="research" class="page-section">
+      <h2 class="section-title">Research &amp; Innovation</h2>
+      <p class="section-subtitle">Turning classroom concepts into working prototypes and published work.</p>
+      <div class="cards-grid three-col">
+        <article id="research-publications" class="info-card">
+          <span class="card-tag">Papers</span>
+          <h3>Publications</h3>
+          <p>Faculty and students regularly publish in peer-reviewed national and international engineering journals and conferences.</p>
+        </article>
+        <article id="research-incubation" class="info-card">
+          <span class="card-tag">Startups</span>
+          <h3>Incubation</h3>
+          <p>Mentorship, workspace, and prototyping guidance for student founders building software products and hardware startups.</p>
+        </article>
+        <article id="research-projects" class="info-card">
+          <span class="card-tag">Builds</span>
+          <h3>Projects</h3>
+          <p>Capstone projects spanning AI/ML, IoT automation, embedded systems, cyber security, and full-stack web applications.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="events" class="page-section">
+      <h2 class="section-title">Events &amp; Notices</h2>
+      <p class="section-subtitle">Upcoming campus announcements and student activities.</p>
+      <div class="cards-grid two-col">
+        <article class="info-card">
+          <span class="card-tag">Notice</span>
+          <h3>Semester Practical Examinations</h3>
+          <p>Practical lab schedules and project viva dates will be posted on department notice boards ahead of final exams.</p>
+        </article>
+        <article class="info-card">
+          <span class="card-tag">Event</span>
+          <h3>Annual Tech &amp; Coding Hackathon</h3>
+          <p>Open to all undergraduate students—form a team to build innovative web, mobile, or hardware solutions in 24 hours.</p>
+        </article>
+      </div>
+    </section>
+
+    <section id="gallery" class="page-section">
+      <h2 class="section-title">Campus Gallery</h2>
+      <p class="section-subtitle">Snapshots of academic blocks, labs, libraries, and student events.</p>
+      <div class="gallery-grid">
+        <figure class="gallery-tile">
+          <img src="images/academic-block.jpg" alt="Academic Block" />
+          <figcaption>Academic Block</figcaption>
+        </figure>
+        <figure class="gallery-tile">
+          <img src="images/library.jpg" alt="Central Library" />
+          <figcaption>Central Library</figcaption>
+        </figure>
+        <figure class="gallery-tile">
+          <img src="images/computer-labs.jpg" alt="Computer Labs" />
+          <figcaption>Computer Labs</figcaption>
+        </figure>
+        <figure class="gallery-tile">
+          <img src="images/auditorium.jpg" alt="Auditorium & Fests" />
+          <figcaption>Auditorium &amp; Fests</figcaption>
+        </figure>
+        <figure class="gallery-tile">
+          <img src="images/sports.jpg" alt="Sports Complex" />
+          <figcaption>Sports Complex</figcaption>
+        </figure>
+        <figure class="gallery-tile">
+          <img src="images/campus.jpg" alt="Green Campus" />
+          <figcaption>Green Campus</figcaption>
+        </figure>
+      </div>
+    </section>
+  </main>
+
+  <footer id="contact" class="site-footer">
+    <div class="footer-content">
+      <div>
+        <h3>Rungta College of Engineering &amp; Technology</h3>
+        <p>Kohka–Kurud Road, Bhilai, Chhattisgarh</p>
+      </div>
+      <div class="footer-contact">
+        <p>Email: info@rungta.ac.in</p>
+        <p>Phone: +91 788 666 6666</p>
+      </div>
+    </div>
+    <p class="copyright">&copy; 2026 Rungta College of Engineering and Technology. All rights reserved.</p>
+  </footer>
+
+  <script>
+    const root = document.documentElement;
+    const modeToggle = document.getElementById("modeToggle");
+    const themeBtns = document.querySelectorAll(".theme-btn");
+
+    function applyMode(mode) {
+      root.setAttribute("data-mode", mode);
+      modeToggle.textContent = mode === "dark" ? "Light Mode" : "Dark Mode";
+      localStorage.setItem("rcet-mode", mode);
+    }
+
+    function applyTheme(theme) {
+      root.setAttribute("data-theme", theme);
+      themeBtns.forEach((btn) => {
+        btn.classList.toggle("active", btn.dataset.theme === theme);
+      });
+      localStorage.setItem("rcet-theme", theme);
+    }
+
+    modeToggle.addEventListener("click", () => {
+      applyMode(root.getAttribute("data-mode") === "dark" ? "light" : "dark");
+    });
+
+    themeBtns.forEach((btn) => {
+      btn.addEventListener("click", () => applyTheme(btn.dataset.theme));
+    });
+
+    applyMode(localStorage.getItem("rcet-mode") || "dark");
+    applyTheme(localStorage.getItem("rcet-theme") || "blue");
+
+    document.querySelectorAll('a[href^="#"]').forEach((link) => {
+      link.addEventListener("click", (e) => {
+        const id = link.getAttribute("href");
+        if (id.length <= 1) return;
+        const target = document.querySelector(id);
+        if (!target) return;
+        e.preventDefault();
+        target.scrollIntoView({ behavior: "smooth", block: "center" });
+        target.classList.remove("nav-flash");
+        void target.offsetWidth;
+        target.classList.add("nav-flash");
+        setTimeout(() => target.classList.remove("nav-flash"), 1400);
+        history.replaceState(null, "", id);
+      });
+    });
+
+    const canvas = document.getElementById("motion-canvas");
+    const ctx = canvas.getContext("2d");
+    let width = 0;
+    let height = 0;
+
+    function resizeCanvas() {
+      width = canvas.width = window.innerWidth;
+      height = canvas.height = window.innerHeight;
+    }
+    resizeCanvas();
+    window.addEventListener("resize", resizeCanvas);
+
+    const mouse = { x: width / 2, y: height / 2, active: false };
+    window.addEventListener("mousemove", (e) => {
+      mouse.x = e.clientX;
+      mouse.y = e.clientY;
+      mouse.active = true;
+    });
+    window.addEventListener("mouseleave", () => {
+      mouse.active = false;
+    });
+
+    const particles = Array.from({ length: 90 }, () => ({
+      x: Math.random() * window.innerWidth,
+      y: Math.random() * window.innerHeight,
+      vx: (Math.random() - 0.5) * 1.1,
+      vy: (Math.random() - 0.5) * 1.1,
+      r: Math.random() * 2.1 + 0.8,
+      pulse: Math.random() * Math.PI * 2
+    }));
+
+    function getAccent() {
+      return getComputedStyle(root).getPropertyValue("--accent").trim() || "#2563eb";
+    }
+
+    function animate() {
+      ctx.clearRect(0, 0, width, height);
+      const accent = getAccent();
+
+      for (let i = 0; i < particles.length; i++) {
+        const p = particles[i];
+        p.x += p.vx;
+        p.y += p.vy;
+        p.pulse += 0.045;
+
+        if (p.x < 0 || p.x > width) p.vx *= -1;
+        if (p.y < 0 || p.y > height) p.vy *= -1;
+
+        if (mouse.active) {
+          const dx = mouse.x - p.x;
+          const dy = mouse.y - p.y;
+          const dist = Math.hypot(dx, dy);
+          if (dist < 160 && dist > 1) {
+            p.x -= (dx / dist) * 0.6;
+            p.y -= (dy / dist) * 0.6;
+          }
+        }
+
+        const radius = p.r + Math.sin(p.pulse) * 0.6;
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, Math.max(0.5, radius), 0, Math.PI * 2);
+        ctx.fillStyle = accent;
+        ctx.globalAlpha = 0.62;
+        ctx.fill();
+
+        for (let j = i + 1; j < particles.length; j++) {
+          const q = particles[j];
+          const d = Math.hypot(p.x - q.x, p.y - q.y);
+          if (d < 120) {
+            ctx.beginPath();
+            ctx.moveTo(p.x, p.y);
+            ctx.lineTo(q.x, q.y);
+            ctx.strokeStyle = accent;
+            ctx.globalAlpha = (1 - d / 120) * 0.24;
+            ctx.lineWidth = 0.85;
+            ctx.stroke();
+          }
+        }
+      }
+
+      ctx.globalAlpha = 1;
+      requestAnimationFrame(animate);
+    }
+    animate();
+
+    document.querySelectorAll(".info-card").forEach((card) => {
+      card.addEventListener("mousemove", (e) => {
+        const rect = card.getBoundingClientRect();
+        const x = (e.clientX - rect.left) / rect.width - 0.5;
+        const y = (e.clientY - rect.top) / rect.height - 0.5;
+        card.style.transform = `perspective(700px) rotateX(${-y * 8}deg) rotateY(${x * 8}deg) translateY(-6px)`;
+      });
+      card.addEventListener("mouseleave", () => {
+        card.style.transform = "";
+      });
+    });
+
+    document.addEventListener("click", (e) => {
+      const ripple = document.createElement("span");
+      ripple.className = "click-ripple";
+      ripple.style.left = `${e.clientX}px`;
+      ripple.style.top = `${e.clientY}px`;
+      document.body.appendChild(ripple);
+      setTimeout(() => ripple.remove(), 650);
+    });
+  </script>
+</body>
+</html>
